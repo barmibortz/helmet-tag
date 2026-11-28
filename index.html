@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <meta name="description" content="Put emergency contact details on your helmet's NFC tag. Scan the standard link with a phone to see the rider's emergency profile.">
+    <title>HelmetTag — A safer ride starts with a simple tap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="HelmetTag home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 17.2a11 11 0 0 1 22 0v5.1a2.7 2.7 0 0 1-2.7 2.7H8a3 3 0 0 1-3-3v-4.8Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5.2 18.5h8.2a3.1 3.1 0 0 1 3.1 3.1v3.4M21.5 16v2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>helmet<span class="brand-accent">tag</span></span>
+      </a>
+      <a class="header-link" href="#how-it-works">How it works <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="editor-view" id="editor-view">
+        <div class="intro">
+          <h1>A safer ride<br>starts with a <span>simple tap.</span></h1>
+          <p class="intro-copy">Add your emergency details to a helmet NFC sticker. If someone needs to help, they can tap the tag with a phone and see what matters.</p>
+        </div>
+
+        <div class="workspace">
+          <section class="form-panel panel" aria-labelledby="details-title">
+            <div class="panel-heading">
+              <div>
+                <p class="step-label">YOUR HELMET TAG</p>
+                <h2 id="details-title">Emergency details</h2>
+                <p class="panel-subtitle">Only include information you want someone who scans your helmet to see.</p>
+              </div>
+              <span class="nfc-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M11 7a13 13 0 0 0 0 18M16 10a8 8 0 0 0 0 12M21 13a3 3 0 0 0 0 6M25 10a8 8 0 0 1 0 12M29 7a13 13 0 0 1 0 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+
+            <form id="details-form">
+              <div class="field">
+                <label for="rider-name">Rider's name <span class="required">Required</span></label>
+                <input id="rider-name" name="name" autocomplete="name" maxlength="70" placeholder="e.g. Alex Morgan" required>
+              </div>
+              <div class="field">
+                <label for="contact-name">Emergency contact <span class="required">Required</span></label>
+                <input id="contact-name" name="contact" autocomplete="off" maxlength="70" placeholder="e.g. Jamie Morgan" required>
+              </div>
+              <div class="field">
+                <label for="contact-phone">Emergency contact's phone number <span class="required">Required</span></label>
+                <input id="contact-phone" name="contactPhone" type="tel" autocomplete="off" maxlength="30" placeholder="+1 555 010 5678" required>
+              </div>
+              <div class="field">
+                <label for="medical">Medical notes <span class="optional">Optional</span></label>
+                <textarea id="medical" name="medical" rows="2" maxlength="180" placeholder="Allergies, conditions, or other useful info"></textarea>
+                <span class="field-hint">Keep it brief. This will be visible to anyone who scans your tag.</span>
+              </div>
+
+              <div class="form-actions">
+                <button class="button button-primary" id="write-button" type="submit">
+                  <span>Write to NFC tag</span><span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+                <p class="write-support" id="write-support"></p>
+                <div class="status-message" id="write-status" role="status" aria-live="polite"></div>
+              </div>
+            </form>
+          </section>
+
+          <aside class="preview-column">
+            <section class="tag-preview" aria-labelledby="preview-title">
+              <div class="preview-topline">
+                <span class="preview-label">LIVE PREVIEW</span>
+                <span class="preview-live"><span></span> PRIVATE UNTIL WRITTEN</span>
+              </div>
+              <div class="helmet-art" aria-hidden="true">
+                <svg viewBox="0 0 280 150" fill="none">
+                  <path d="M44 94c0-41 31-72 74-72 39 0 72 26 81 63l28 12c8 4 14 12 14 21v5h-68c-7-11-18-17-33-17H55c-7 0-11-5-11-12Z" fill="#F4F2EB" stroke="#C9D0C8" stroke-width="2"/>
+                  <path d="M46 96h101c22 0 39 11 48 27M65 70c12-24 34-38 60-38 27 0 50 14 62 37" stroke="#D8DED6" stroke-width="2"/>
+                  <path d="m182 52 16 31M81 122h25" stroke="#1D3331" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="177" y="79" width="31" height="31" rx="8" fill="#E8F0E7"/>
+                  <path d="M187 85a8 8 0 0 0 0 17m5-13a4 4 0 0 0 0 9m5-6a1 1 0 0 0 0 3" stroke="#2B725E" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="192.5" cy="94.5" r="20.5" stroke="#75A98E" stroke-width="1.4" stroke-dasharray="3 4"/>
+                </svg>
+              </div>
+              <div class="preview-card">
+                <div class="preview-card-header">
+                  <span class="avatar" id="preview-initials">?</span>
+                  <div><p class="preview-kicker">RIDER</p><p class="preview-name" id="preview-name">Your name here</p></div>
+                  <span class="preview-shield" aria-label="Emergency profile">✳</span>
+                </div>
+                <div class="preview-detail"><span class="detail-icon">♡</span><div><span class="detail-label">EMERGENCY CONTACT</span><span class="detail-value" id="preview-contact">Contact name · Phone</span></div></div>
+                <div class="preview-medical" id="preview-medical"><span>✚</span><span id="preview-medical-text">Medical notes will appear here</span></div>
+              </div>
+              <p class="preview-caption">This is what someone sees after scanning your tag.</p>
+            </section>
+
+            <section class="tag-note">
+              <span class="note-icon" aria-hidden="true">i</span>
+              <div><strong>Made for Android and iPhone scans.</strong><p>Your tag holds a standard web link that NFC phones can open in a browser. Writing directly from a website is only available on some Android browsers.</p></div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="how-section" id="how-it-works">
+          <div class="how-heading"><p class="eyebrow">READY WHEN IT COUNTS</p><h2>Three steps. One less thing to worry about.</h2></div>
+          <div class="steps">
+            <article class="step-card"><span class="step-number">01</span><h3>Add your details</h3><p>Choose the contact and medical information you want to share in an emergency.</p></article>
+            <article class="step-card"><span class="step-number">02</span><h3>Write your sticker</h3><p>Tap your NFC sticker when prompted, or use the copied link in a tag-writing app.</p></article>
+            <article class="step-card"><span class="step-number">03</span><h3>Stick it & ride</h3><p>Attach the sticker to your helmet. A tap opens your details in a phone's browser when it's online.</p></article>
+          </div>
+          <div class="privacy-note"><span aria-hidden="true">↗</span><p><strong>A note about privacy:</strong> Your details are encoded in the tag's link, not stored by us. Anyone who scans or copies the tag can see them. Use a public tag only for information you are comfortable sharing.</p></div>
+        </section>
+      </section>
+
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

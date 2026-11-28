@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <title>Emergency details</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: #f6f5f0; color: #1d3331; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; -webkit-font-smoothing: antialiased; }
+      .card { width: min(100%, 480px); overflow: hidden; border: 1px solid #e1e8df; border-radius: 19px; background: #fff; box-shadow: 0 14px 36px rgba(29,51,49,.09); }
+      .rider { padding: 23px 24px; border-bottom: 1px solid #e3ebe2; background: linear-gradient(130deg, #edf4ed, #f8faf6); }
+      .label { display: block; color: #83908a; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+      .rider-name { margin: 4px 0 0; font-size: 24px; line-height: 1.2; letter-spacing: -.5px; }
+      .contact { padding: 22px 24px 23px; }
+      .contact-name { margin: 7px 0 0; font-size: 18px; letter-spacing: -.2px; }
+      .call { display: grid; min-height: 69px; place-items: center; margin-top: 16px; padding: 13px 15px; border-radius: 12px; background: #2b725e; color: #fff; text-decoration: none; transition: background .16s, transform .16s; }
+      .call:hover { background: #205947; transform: translateY(-1px); }
+      .call:focus-visible { outline: 3px solid #8fc0a7; outline-offset: 3px; }
+      .call .label { color: rgba(255,255,255,.78); }
+      .phone-number { display: block; overflow-wrap: anywhere; margin-top: 2px; font-size: 17px; font-weight: 700; }
+      .medical { margin: 0 24px 24px; padding: 16px; border: 1px solid #f1e2d0; border-radius: 12px; background: #fcf5eb; color: #664a30; }
+      .medical-text { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+      .error { margin: 0; padding: 24px; color: #873e31; text-align: center; }
+      [hidden] { display: none !important; }
+      @media (max-width: 560px) {
+        body { padding: 16px; }
+        .rider { padding: 20px; }
+        .contact { padding: 20px; }
+        .medical { margin: 0 20px 20px; padding: 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" aria-live="polite">
+      <p class="error" id="error" hidden>This tag link could not be read.</p>
+      <div id="details">
+        <section class="rider" aria-label="Rider">
+          <span class="label">RIDER</span>
+          <h1 class="rider-name" id="name"></h1>
+        </section>
+        <section class="contact" aria-label="Emergency contact">
+          <span class="label">EMERGENCY CONTACT</span>
+          <h2 class="contact-name" id="contact"></h2>
+          <a class="call" id="call" aria-label="Call emergency contact">
+            <span class="label">CALL EMERGENCY CONTACT</span>
+            <strong class="phone-number" id="phone"></strong>
+          </a>
+        </section>
+        <section class="medical" id="medical" hidden>
+          <span class="label">MEDICAL NOTES</span>
+          <p class="medical-text" id="medical-text"></p>
+        </section>
+      </div>
+    </main>
+    <script>
+      const params = new URLSearchParams(location.hash.slice(1));
+      const name = params.get("name");
+      const contact = params.get("emergencyContact");
+      const phone = params.get("emergencyPhone");
+      const medical = params.get("medical") || "";
+
+      if (![name, contact, phone].every(value => typeof value === "string" && value.trim())) {
+        document.querySelector("#details").hidden = true;
+        document.querySelector("#error").hidden = false;
+        document.title = "Emergency details";
+      } else {
+        const riderName = name.trim();
+        const contactName = contact.trim();
+        const contactPhone = phone.trim();
+        document.querySelector("#name").textContent = riderName;
+        document.querySelector("#contact").textContent = contactName;
+        document.querySelector("#phone").textContent = contactPhone;
+        document.querySelector("#call").href = `tel:${contactPhone.replace(/[^\d+*#,;]/g, "")}`;
+        document.title = `Emergency details for ${riderName}`;
+        if (medical) {
+          document.querySelector("#medical-text").textContent = medical;
+          document.querySelector("#medical").hidden = false;
+        }
+      }
+    </script>
+  </body>
+</html>
