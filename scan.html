@@ -39,11 +39,11 @@
           <span class="label">RIDER</span>
           <h1 class="rider-name" id="name"></h1>
         </section>
-        <section class="contact" aria-label="Emergency contact">
-          <span class="label">EMERGENCY CONTACT</span>
+        <section class="contact" aria-label="Contact">
+          <span class="label">CONTACT</span>
           <h2 class="contact-name" id="contact"></h2>
-          <a class="call" id="call" aria-label="Call emergency contact">
-            <span class="label">CALL EMERGENCY CONTACT</span>
+          <a class="call" id="call" aria-label="Call contact">
+            <span class="label">CALL CONTACT</span>
             <strong class="phone-number" id="phone"></strong>
           </a>
         </section>
@@ -54,10 +54,12 @@
       </div>
     </main>
     <script>
-      const params = new URLSearchParams(location.hash.slice(1));
+      const params = location.search
+        ? new URLSearchParams(location.search)
+        : new URLSearchParams(location.hash.slice(1));
       const name = params.get("name");
-      const contact = params.get("emergencyContact");
-      const phone = params.get("emergencyPhone");
+      const contact = params.get("contact") || params.get("emergencyContact");
+      const phone = params.get("phone") || params.get("emergencyPhone");
       const medical = params.get("medical") || "";
 
       if (![name, contact, phone].every(value => typeof value === "string" && value.trim())) {

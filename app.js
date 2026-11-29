@@ -20,13 +20,13 @@ function profileFromForm() {
 
 function makeProfileUrl(profile) {
   const page = new URL("scan.html", location.href);
-  page.search = "";
   const params = new URLSearchParams();
   params.set("name", profile.n);
-  params.set("emergencyContact", profile.e);
-  params.set("emergencyPhone", profile.c);
+  params.set("contact", profile.e);
+  params.set("phone", profile.c);
   if (profile.m) params.set("medical", profile.m);
-  page.hash = params.toString();
+  page.search = params.toString();
+  page.hash = "";
   return page.href;
 }
 
@@ -40,12 +40,29 @@ function setText(selector, value) {
 
 function updatePreview() {
   const profile = profileFromForm();
-  setText("#preview-initials", initials(profile.n));
   setText("#preview-name", profile.n || "Your name here");
-  setText("#preview-contact", [profile.e || "Contact name", profile.c || "Phone"].join(" · "));
+  setText("#preview-contact-name", profile.e || "Contact name");
+  setText("#preview-phone", profile.c || "Phone number");
+  const phoneLink = document.querySelector("#preview-phone");
+  phoneLink.href = profile.c ? `tel:${profile.c.replace(/[^\d+*#,;]/g, "")}` : "tel:";
   const medicalPreview = document.querySelector("#preview-medical");
-  medicalPreview.classList.toggle("is-empty", !profile.m);
-  setText("#preview-medical-text", profile.m || "Medical notes will appear here");
+  medicalPreview.hidden = !profile.m;
+  setText("#preview-medical-text", profile.m);
+
+  const tagUrlPreview = document.querySelector("#tag-url-preview");
+  const hasRequiredDetails = profile.n && profile.e && profile.c;
+  tagUrlPreview.hidden = !hasRequiredDetails;
+  if (hasRequiredDetails) {
+    const url = makeProfileUrl(profile);
+    setText("#tag-url-name", `Rider: ${profile.n}`);
+    setText("#tag-url-contact", `Contact: ${profile.e}`);
+    setText("#tag-url-phone", `Phone: ${profile.c}`);
+    const medicalText = document.querySelector("#tag-url-medical");
+    medicalText.textContent = profile.m ? `Medical: ${profile.m}` : "";
+    const urlLink = document.querySelector("#tag-url-link");
+    urlLink.textContent = url;
+    urlLink.href = url;
+  }
 
   if (location.protocol !== "https:") {
     writeSupport.textContent = "Publish this page over HTTPS before making a tag link that works on other phones.";
@@ -136,7 +153,7 @@ form.addEventListener("submit", async (event) => {
   const url = makeProfileUrl(profile);
   const writerAvailable = "NDEFReader" in window && window.isSecureContext;
   if (!writerAvailable) {
-    showManualWrite(url);
+    setStatus("NFC writing is unsupported in this browser. Open this page in a supported Android browser or use an NFC tag-writing app.", true);
     return;
   }
 
@@ -145,12 +162,25 @@ form.addEventListener("submit", async (event) => {
   try {
     const writer = new window.NDEFReader();
     await writer.write({ records: [{ recordType: "url", data: url }] });
-    setStatus("Done — your emergency link is on the tag. Scan it with another phone to check it opens.", false);
+    setStatus("Success — the emergency link was written to the NFC tag. Scan it with another phone to verify.", false);
   } catch (error) {
-    if (error.name === "NotAllowedError" || error.name === "NotSupportedError") {
-      showManualWrite(url);
-    } else {
-      setStatus(error.message || "Couldn't write to the tag. Keep the tag close to your phone and try again.", true);
+    switch (error.name) {
+      case "AbortError":
+        setStatus("Write cancelled — no data was written. Try again and keep the NFC tag close to the phone.", true);
+        break;
+      case "NotAllowedError":
+      case "SecurityError":
+        setStatus("Permission denied — allow NFC access for this page, then try again.", true);
+        break;
+      case "NotSupportedError":
+        setStatus("NFC writing is unsupported on this browser or device.", true);
+        break;
+      case "InvalidStateError":
+      case "NetworkError":
+        setStatus("Write failed — keep the tag close to the phone and try again.", true);
+        break;
+      default:
+        setStatus(error.message ? `Write failed — ${error.message}` : "Write failed — keep the tag close to the phone and try again.", true);
     }
   } finally {
     writeButton.disabled = false;
